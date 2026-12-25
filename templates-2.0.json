@@ -227,9 +227,9 @@
     },
     {
       "type": 1,
-      "title": "Gitlab CE",
+      "title": "GitLab CE",
       "description": "Open-source end-to-end software development platform",
-      "note": "Default username is <b>root</b>. Check the <a href=\"https://docs.gitlab.com/omnibus/docker/README.html#after-starting-a-container\" target=\"_blank\">Gitlab documentation</a> to get started.",
+      "note": "Default username is <b>root</b>. Check the <a href=\"https://docs.gitlab.com/ee/install/docker.html\" target=\"_blank\">GitLab documentation</a> to get started.",
       "categories": ["development", "project-management"],
       "platform": "linux",
       "logo": "https://portainer-io-assets.sfo2.digitaloceanspaces.com/logos/gitlab_ce.png",
@@ -799,7 +799,7 @@
         {
           "container": "/inray"
         },
-	{
+	      {
           "container": "/var/log/opcrouter"
         }      
       ]
@@ -849,6 +849,54 @@
       "logo": "https://portainer-io-assets.sfo2.digitaloceanspaces.com/logos/softing.png",
       "image": "softingindustrial/edgeconnector-siemens",
       "ports": ["443/tcp", "8099/tcp", "4897/tcp"]
+    },
+    {
+      "type": 1,
+      "title": "EdgeConnector FANUC CNC",
+      "description": "Connect FANUC CNCs and provide the data via OPC UA and MQTT",
+      "categories": ["edge"],
+      "platform": "linux",
+      "logo": "https://portainer-io-assets.sfo2.digitaloceanspaces.com/logos/softing.png",
+      "image": "softingindustrial/edgeconnector-fanuc-cnc",
+      "ports": ["443/tcp", "8099/tcp", "4897/tcp"],
+      "env": [
+        {
+          "name": "TZ",
+          "label": "TZ"
+        }
+      ],
+      "volumes": [
+        {
+          "container": "/config"
+        },
+        {
+          "container": "/mqtt"
+        }     
+      ]
+    },
+    {
+      "type": 1,
+      "title": "EdgeConnector Aggregator",
+      "description": "Offers a powerful OPC UA aggregation service which provides data via OPC UA, as well as MQTT",
+      "categories": ["edge"],
+      "platform": "linux",
+      "logo": "https://portainer-io-assets.sfo2.digitaloceanspaces.com/logos/softing.png",
+      "image": "softingindustrial/edgeaggregator",
+      "ports": ["443/tcp", "8099/tcp", "4897/tcp"],
+      "env": [
+        {
+          "name": "TZ",
+          "label": "TZ"
+        }
+      ],
+      "volumes": [
+        {
+          "container": "/config"
+        },
+        {
+          "container": "/mqtt"
+        }     
+      ]
     },
     {
       "type": 2,
@@ -1184,10 +1232,41 @@
       ]
     },
     {
+      "type": 3,
+      "title": "Pro Mosquitto with Management Center",
+      "description": "Commercial-grade Mosquitto MQTT broker with Management Center",
+      "note": "The Mosquitto broker password must be at least 12 characters.",
+      "categories": ["edge"],
+      "platform": "linux",
+      "logo": "https://portainer-io-assets.sfo2.digitaloceanspaces.com/logos/cedalo.png",
+      "repository": {
+        "url": "https://github.com/portainer/templates",
+        "stackfile": "edge/cedalo-mosquitto-mc/docker-compose.yml"
+      },
+      "env": [
+        {
+          "name": "CEDALO_LICENSE_KEY",
+          "label": "License key"
+        },
+        {
+          "name": "CEDALO_MOSQUITTO_PASSWORD",
+          "label": "Mosquitto password"
+        },
+        {
+          "name": "CEDALO_MC_USER",
+          "label": "Management Center username",
+          "default": "cedalo"
+        },
+        {
+          "name": "CEDALO_MC_PASSWORD",
+          "label": "Management Center password"
+        }
+      ]
+    },
+    {
       "type": 4,
       "title": "Softing EdgeConnector modbus",
       "description": "Connect Modbus TCP Sensors/PLCs and provide the data via OPC UA and MQTT",
-      "note": "Connect Modbus TCP Sensors/PLCs and provide the data via OPC UA and MQTT",
       "stackfile": "https://raw.githubusercontent.com/portainer/templates/master/edge/softing-edgeconnector-modbus/docker-compose.yml"
     },
     {
@@ -1204,10 +1283,58 @@
     },
     {
       "type": 4,
+      "title": "Softing EdgeConnector FANUC CNC",
+      "description": "Connect FANUC CNCs and provide the data via OPC UA and MQTT",
+      "stackfile": "https://raw.githubusercontent.com/portainer/templates/master/edge/softing-edgeconnector-fanuc-cnc/docker-compose.yml"
+    },
+    {
+      "type": 4,
+      "title": "Softing EdgeConnector Aggregator",
+      "description": "Offers a powerful OPC UA aggregation service which provides data via OPC UA, as well as MQTT",
+      "stackfile": "https://raw.githubusercontent.com/portainer/templates/master/edge/softing-edgeconnector-aggregator/docker-compose.yml"
+    },
+    {
+      "type": 4,
       "title": "OPC Router",
       "description": "No-code middleware for industrial applications",
       "note": "More information about the <a href=\"https://www.opc-router.com/terms-of-use-and-eula/?utm_source=DockerHub_runtime&utm_medium=click&utm_campaign=TermsOfUseAndEula\" target=\"_blank\">EULA</a>.",
       "stackfile": "https://raw.githubusercontent.com/portainer/templates/master/edge/opc-router/docker-compose.yml"
+    },
+    {
+      "type": 4,
+      "title": "Pro Mosquitto with Management Center",
+      "description": "Commercial-grade Mosquitto MQTT broker with Management Center",
+      "note": "Use <b>admin</b> as the default username to connect to the Management Center.",
+      "stackfile": "https://raw.githubusercontent.com/portainer/templates/master/edge/cedalo-mosquitto-mc/docker-compose.yml"
+    },
+    {
+      "type": 3,
+      "title": "Manubes Edge Node",
+      "description": "High-performance cloud platform for industrial production management. Manubes is a no-code solution that is used to structure, monitor and control production data, systems and processes in the cloud.",
+      "categories": ["edge"],
+      "platform": "linux",
+      "logo": "https://portainer-io-assets.sfo2.digitaloceanspaces.com/logos/inray-manubes.png",
+      "repository": {
+        "url": "https://github.com/portainer/templates",
+        "stackfile": "edge/inray-manubes-edge-node/docker-compose.yml"
+      },
+      "env": [
+        {
+          "name": "MANUBES_SECRET",
+          "label": "manubes secret"
+        },
+        {
+          "name": "ACCEPT_EULA",
+          "label": "Accept EULA",
+          "select": [
+            {
+              "text": "Yes, I accept",
+              "value": "true",
+              "default": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }
