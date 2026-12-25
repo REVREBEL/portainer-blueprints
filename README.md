@@ -1,11 +1,63 @@
-# App Templates
+<p align="center">
+	<picture>
+		<source
+			media="(prefers-color-scheme: dark)"
+			srcset="https://github.com/REVREBEL/.github/assets/readme-banner_dark.png"
+		/>
+		<img
+			src="https://github.com/REVREBEL/.github/assets/readme-banner_light.png"
+			alt="Repository banner"
+		/>
+	</picture>
+</p>
 
-This repository hosts the official templates (**'Apps Templates'**) definitions for Portainer.
+# PORTAINER BLUEPRINTS
 
-For more information about the template definition format and how to deploy your own templates, see the [relevant documentation section](https://documentation.portainer.io/v2.0/templates/deploy_stack/).
+Standardized community health files, issue/PR templates, and GitHub Actions for all repositories in the organization.
 
-## Notice
+## REUSABLE CI
+Other repos can call: `REVREBEL/.github/.github/workflows/_ci-reusable.yml@main`
 
-**This branch (master) is Deprecated.**
+## STARTER TEMPLATES
+In any repo → **Actions → New workflow** → pick “Node CI (pnpm)”, “Release Please”, or “CodeQL” from org templates.
 
-Since version 3 of the templates, we've moved to use `v3` branch as the default branch for this repository. If you are using version 2, please use the `master` branch of this repository (or https://raw.githubusercontent.com/portainer/templates/master/templates-2.0.json).
+
+# ${{ github.repository }}**
+
+<div align="left">
+	<a href="https://github.com/REVREBEL/.github/issues">
+		<img src="https://img.shields.io/github/issues/REVREBEL/.github?color=163666&style=for-the-badge&logo=github" alt="Issues"/>
+	</a>
+	<a href="https://github.com/REVREBEL/.github/pulls">
+		<img src="https://img.shields.io/github/issues-pr/REVREBEL/.github?color=71c9c5&style=for-the-badge&logo=github" alt="PRs"/>
+	</a>
+</div>
+
+---
+
+## **THE PROJECT**
+
+This repository hosts the official templates (**'REVREBEL Blueprints'**) used in for Portainer.
+
+For more information about the template definition format and how to deploy your own templates, 
+see the [relevant documentation section](https://documentation.portainer.io/v2.0/templates/deploy_stack/).
+
+
+
+<table>
+	<tbody>
+		<tr>
+			<td valign="middle" width="1200" height="200" >
+				<div>
+					<img src="https://raw.githubusercontent.com/REVREBEL/.github/main/assets/get-in-touch_dark.png" alt="Get in Touch" width="150" valign="top" />
+					&emsp;
+					<a href="https://github.com/REVREBEL" target="_blank"><img src="https://raw.githubusercontent.com/REVREBEL/.github/main/assets/icons/github-outline_dark.png" alt="GitHub" width="36" /></a>
+					<a href="mailto:hello@revrebel.io" target="_blank" target="_blank"><img src="https://raw.githubusercontent.com/REVREBEL/.github/main/assets/icons/email-outline_dark.png" alt="Email" width="36" /></a>
+					<a href="https://www.linkedin.com/company/revrebel/" target="_blank"><img src="https://raw.githubusercontent.com/REVREBEL/.github/main/assets/icons/linkedin-outline.png" alt="LinkedIn" width="36" /></a>
+					<a href="https://www.revrebel.io/blog" target="_blank"><img src="https://raw.githubusercontent.com/REVREBEL/.github/main/assets/icons/blog-outline.png" alt="Blog" width="36" /></a>
+					<a href="https://revrebel.io" target="_blank" style="display: inline-block;"><img src="https://img.shields.io/badge/website-163666?style=for-the-badge" alt="Website" height="40" align="right" /></a>
+				</div>
+			</td>
+		</tr>
+	</tbody>
+	
